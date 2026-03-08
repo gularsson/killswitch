@@ -76,8 +76,13 @@ func (c *Client) setGroupEnabled(enabled bool) error {
 	if err != nil {
 		return fmt.Errorf("pihole patch request: %w", err)
 	}
+	// Pi-hole v6 uses sid as the CSRF token; csrf field may be absent in some builds.
+	csrfToken := csrf
+	if csrfToken == "" {
+		csrfToken = sid
+	}
 	req.Header.Set("Content-Type", "application/json")
-	req.Header.Set("X-FTL-SID", csrf)
+	req.Header.Set("X-FTL-SID", csrfToken)
 	req.AddCookie(&http.Cookie{Name: "SID", Value: sid})
 
 	resp, err := c.http.Do(req)
