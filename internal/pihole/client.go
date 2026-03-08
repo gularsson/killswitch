@@ -70,7 +70,7 @@ func (c *Client) setGroupEnabled(enabled bool) error {
 	defer c.logout(sid)
 
 	body, _ := json.Marshal(map[string]bool{"enabled": enabled})
-	req, err := http.NewRequest(http.MethodPatch,
+	req, err := http.NewRequest(http.MethodPut,
 		fmt.Sprintf("%s/api/groups/%s", c.baseURL, c.group),
 		bytes.NewReader(body))
 	if err != nil {

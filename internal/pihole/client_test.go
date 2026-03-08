@@ -26,7 +26,7 @@ func fakeServer(t *testing.T, wantEnabled bool) *httptest.Server {
 		})
 	})
 
-	mux.HandleFunc("PATCH /api/groups/killswitch", func(w http.ResponseWriter, r *http.Request) {
+	mux.HandleFunc("PUT /api/groups/killswitch", func(w http.ResponseWriter, r *http.Request) {
 		if c, err := r.Cookie("SID"); err != nil || c.Value != "sid123" {
 			t.Errorf("wrong SID cookie: %v", err)
 			w.WriteHeader(http.StatusUnauthorized)
