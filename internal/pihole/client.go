@@ -82,8 +82,8 @@ func (c *Client) setGroupEnabled(enabled bool) error {
 		csrfToken = sid
 	}
 	req.Header.Set("Content-Type", "application/json")
+	req.Header.Set("sid", sid)
 	req.Header.Set("X-FTL-SID", csrfToken)
-	req.AddCookie(&http.Cookie{Name: "SID", Value: sid})
 
 	resp, err := c.http.Do(req)
 	if err != nil {
